@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-obsidian: #050505;
+  --color-surface: #0B0B0D;
+  --color-gold: #C9A34A;
+  --color-gold-light: #E2C275;
+  --color-gold-dim: #8E702B;
+}
+
+@layer base {
+  html {
+    background-color: #050505;
+    color: #F5F5F5;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #050505;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+/* Subtle metallic gold shimmer sweep for key accents */
+@keyframes goldShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.gold-shimmer-border {
+  position: relative;
+}
+
+.gold-shimmer-line {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(201, 163, 74, 0.25) 25%,
+    rgba(226, 194, 117, 0.85) 50%,
+    rgba(201, 163, 74, 0.25) 75%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: goldShimmer 8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .gold-shimmer-line {
+    animation: none;
+  }
+}
